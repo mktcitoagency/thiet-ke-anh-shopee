@@ -1,28 +1,24 @@
-# Hướng dẫn làm việc trong dự án
+# Hướng dẫn làm việc trong dự án (ĐK Fashion)
 
-Mục tiêu của dự án là tạo bộ ảnh bán hàng Shopee cho shop **DK Fashion** từ ảnh sản phẩm thật do người dùng cung cấp.
+Mục tiêu của dự án là tạo bộ ảnh bán hàng Shopee (`1:1`, `2000 × 2000 px`) cho **ĐK Fashion** từ ảnh sản phẩm thật.
 
-Trước khi bắt đầu phiên mới, luôn đọc thêm:
-- [CONTEXT.md](./CONTEXT.md) để nắm ngữ cảnh thương hiệu, mẫu cố định và pipeline đã chốt.
-- [TODO.md](./TODO.md) để biết bước tiếp theo đang làm dở.
+Trước khi bắt đầu phiên mới, luôn đọc:
+- [CONTEXT.md](./CONTEXT.md) để nắm nhận diện thương hiệu, mẫu nữ tham chiếu và quy trình 4 bước.
+- [TODO.md](./TODO.md) để biết công việc đang làm dở.
 
 ## Nguyên tắc bắt buộc
 
-- Xem ảnh tham chiếu (`references/mau-shopee-02-iris.jpg`, `references/mau-shopee-01.jpg`) như gợi ý thị giác, không sao chép nội dung sản phẩm/giá/size từ ảnh mẫu.
-- Giữ đúng hình dáng, màu sắc, chất liệu, khuy, đường ly, logo, nhãn và chi tiết thật của sản phẩm từ `input/`. Không tự bịa màu sắc, tính năng, chứng nhận, giá, ưu đãi hoặc thông số.
-- Nếu thiếu dữ kiện có thể làm ảnh sai (như danh sách màu, size, tên sản phẩm), hỏi ngắn gọn trước khi xuất bản cuối.
-- Ưu tiên bố cục rõ trên màn hình điện thoại: sản phẩm là điểm nhìn chính, chữ ngắn, tương phản cao, khoảng thở tốt.
-- Mặc định thiết kế ảnh vuông `1:1` (`2000 × 2000 px`); chỉ đổi tỷ lệ khi người dùng yêu cầu.
-- **Bố cục bìa chuẩn DK Fashion:** Theo vibe `references/mau-shopee-02-iris.jpg` nhưng **không** chèn cụm 3 icon điểm nổi bật; dùng mẫu cố định tại `references/mau-co-dinh-dk.png` (khi đã tạo) và tự đề xuất pose phù hợp với từng dáng quần.
-- **Văn bản tiếng Việt:** Không để AI tạo chữ trực tiếp lên ảnh cuối nếu dễ sai dấu/nhòe; dàn chữ cuối (`DK Fashion`, tiêu đề, thông số) bằng công cụ render chính xác và kiểm tra dấu trước khi bàn giao.
-
-## Quy trình 3 vai (khi tạo ảnh mới)
-
-1. **Agent 1 (Model & Pose):** Mặc sản phẩm từ `input/` lên mẫu cố định `references/mau-co-dinh-dk.png` trong studio kem ấm.
-2. **Agent 2 (Ghost / Flat-lay):** Tách/dựng ảnh sản phẩm phẳng cho từng biến thể màu đã xác nhận.
-3. **Coordinator (QA & Compositor):** Kiểm tra độ chuẩn xác chi tiết + đồng nhất màu giữa Agent 1 & Agent 2, sau đó dàn bản cuối `2000 × 2000 px`.
+- Xem ảnh tham chiếu (`references/mau-shopee-02-iris.jpg`, `references/mau-nu-ref-01.jpg`) như gợi ý bố cục và thần thái; không tự bịa chi tiết sản phẩm, màu sắc, size, giá hoặc thông số từ ảnh mẫu.
+- Luôn xác nhận **chiều dài thật (cm)**, **danh sách màu bán**, **bảng size**, và **chi tiết mặt sau thật** (có túi sau hay trơn, cạp chun hay khóa) trước khi dựng `Product Sheet`.
+- **Luôn dựng `Product Sheet` 3 góc (`prompts/04-product-sheet.md`) trước khi cho mẫu nữ mặc**, đảm bảo mặt trước, mặt sau và chất liệu khớp nhau ở mọi góc, không bị nhăn xấu hay lệch độ dài.
+- Không cào link Shopee khi bị chặn đăng nhập/CAPTCHA; yêu cầu chủ shop dán trực tiếp thông tin sản phẩm theo `templates/MAU-YEU-CAU.md`.
+- **Bố cục bìa chuẩn ĐK Fashion:**
+  - Dùng logo `references/logo-dk-fashion.png`.
+  - Tiêu đề ngắn gọn 3–4 từ in đậm nổi bật (**không** chèn cụm 3 icon nổi bật).
+  - Cột phải là mẫu nữ phối đồ thời trang (kính, mũ, túi xách, tóc dài, cầm điện thoại) đứng trên nền studio sáng tươi có họa tiết, đủ góc trước + sau khi cần.
+- **Văn bản tiếng Việt:** Dùng `scripts/compose-cover.ps1` (hoặc công cụ dựng chữ vector/Canvas tương đương) để ghép logo, tiêu đề, size và chấm màu lên ảnh nền cuối; luôn mở ảnh đã xuất để kiểm tra chính tả, dấu tiếng Việt và tỷ lệ trước khi bàn giao.
 
 ## Bàn giao
 
-- Lưu ảnh theo `output/<ten-san-pham>/01-anh-bia.png`, `02-bien-the.png`, `03-chi-tiet.png`, `04-bang-size.png`, ...
-- Kèm một tệp `noi-dung-da-dung.md` nếu bộ ảnh có nhiều thông tin hoặc nhiều phiên bản.
+- Lưu ảnh vào `output/<ten-san-pham>/01-anh-bia*.png`, `02-bien-the.png`, `03-chi-tiet.png`, `04-bang-size.png`.
+- Kèm tệp `noi-dung-da-dung.md` ghi rõ các thông số và tài nguyên đã dùng.
