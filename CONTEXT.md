@@ -1,47 +1,31 @@
-# Ngữ cảnh dự án — ĐK Fashion Shopee Image Studio
+# Ngữ cảnh dự án — ĐK Fashion Shopee Image Studio (Batch Pipeline v2)
 
-Tài liệu này lưu toàn bộ ngữ cảnh, quy chuẩn và trạng thái công việc để bất kỳ ai (hoặc AI agent trên máy khác) mở thư mục lên đều có thể bàn giao và làm tiếp ngay.
+## 1. Master Reference BẮT BUỘC GIỮ NGUYÊN PHÔNG NỀN
 
----
-
-## 1. Nhận diện thương hiệu & Tài nguyên chuẩn
-
-- **Tên shop:** `ĐK Fashion` (slogan trên logo: `MẶC LÀ ĐẸP — CHỌN LÀ CHUẨN`)
-- **Logo chính thức:** `references/logo-dk-fashion.png`
-- **Mẫu nữ tham chiếu chính:** `references/mau-nu-ref-01.jpg` (dáng cao thanh thoát, tóc dài, tỷ lệ quần chạm mu bàn chân tự nhiên)
-- **Ảnh ref bố cục bìa Shopee:** `references/mau-shopee-02-iris.jpg`
-  - Chia 2 vùng trên khung vuông `1:1` (`2000 × 2000 px`):
-    - **Cột trái (~35–40%):** Logo tròn `ĐK FASHION` → Tiêu đề ngắn gọn in đậm nổi bật (3–4 từ, **KHÔNG** dùng cụm 3 icon nổi bật) → Dòng `SIZE: S M L XL` → Khung trắng bo góc chứa ảnh ghost các màu bán thật + chấm tròn màu bên dưới.
-    - **Cột phải (~60%):** Nền studio sáng tươi có họa tiết (phào chỉ / vòm màu / vệt nắng / gương / cây xanh) + 2 góc pose tự nhiên (**đằng trước + đằng sau**) phối phụ kiện phong cách (kính, mũ, túi xách, cầm điện thoại, tóc dài).
-
----
-
-## 2. Quy trình 4 bước chuẩn (tránh sai form & nhăn mặt sau)
-
-1. **Thu thập Brief thật (không tự bịa, không cào link Shopee bị CAPTCHA):**
-   - Chủ shop copy mô tả/thông số từ Shopee theo mẫu `templates/MAU-YEU-CAU.md`: ảnh gốc, tên ngắn 3–4 từ, bảng size + chiều dài thật (cm), danh sách màu bán thực tế, **chi tiết mặt sau thật** (có túi hay trơn, cạp chun hay khóa).
-2. **Tách ảnh Ghost từng màu (`prompts/03-agent-ghost-flatlay.md`):**
-   - Mỗi màu bán thật tạo 1 ảnh phẳng thẳng thớm trên nền `#FAF7F3`.
-3. **Dựng `Product Sheet` đa góc (`prompts/04-product-sheet.md`) — BẮT BUỘC trước khi cho mẫu mặc:**
-   - Gồm 3 góc (`Front | 3/4 Side | Back`) khớp 100% chất liệu, màu sắc, tỷ lệ chiều dài (VD: `91 cm`) và mặt sau (VD: trơn không túi, cạp chun phẳng mịn không nhăn).
-4. **Dựng cảnh mẫu nữ + Dàn chữ cuối `2000 × 2000 px`:**
-   - Dùng `Product Sheet` + `references/mau-nu-ref-01.jpg` để tạo cảnh nền sáng + mẫu pose trước/sau (`prompts/02-agent-model-pose.md`, không để AI tự vẽ chữ).
-   - Chạy `scripts/compose-cover.ps1` (Windows PowerShell + .NET `System.Drawing`, không cần cài thêm phần mềm) để ghép logo `ĐK FASHION`, tiêu đề tiếng Việt sắc nét, pill size, khung biến thể và chấm màu thành ảnh `2000 × 2000 px`.
+- **Mẫu chuẩn duy nhất (`masterRef`):** `references/mau-bia-chuan-dk.jpg`
+  - **Quy tắc khóa phông nền:** KHÔNG sáng tạo hoặc đổi phông nền khác. Toàn bộ 10 mã sản phẩm (và các đợt hàng sau) giữ nguyên bối cảnh:
+    - Nửa trái (~48%): Rèm vải voan kem rủ mềm mại (`#FAF4EC`–`#F3E7D8`).
+    - Nửa phải (~52%): Hiên nắng ấm, bậc đá sáng, khung cửa sổ gỗ, chậu hoa hồng nhỏ và cây xanh.
+  - **Cấu trúc cột trái (dàn bằng code `2000 × 2000 px`):**
+    1. Logo tròn `ĐK FASHION` (`references/logo-dk-fashion.png`)
+    2. Tiêu đề in hoa nghiêng đậm (`QUẦN BAGGY KAKI`, ...)
+    3. Ảnh ghost các màu bán thật xếp trực tiếp không khung hộp + bóng đổ mềm dưới gấu
+    4. Dãy pill Size **nền nâu chữ trắng** (`S`, `M`, `L`, `XL`, ...)
+  - **Cột phải:** 1 mẫu nữ toàn thân mặc đúng sản phẩm thật (giữ chuẩn độ dài cm & chi tiết cạp/dây/ly/túi), linh hoạt đổi dáng pose & phụ kiện (mũ, kính, túi tote/xách, áo phối, cầm điện thoại...).
 
 ---
 
-## 3. Trạng thái sản phẩm đang làm (`quan-baggy-kaki`)
+## 2. Techstack & Pipeline chạy hàng loạt (Phương án 1)
 
-- **Ảnh gốc:** `input/quan-baggy-kaki-01.jpg`
-- **Thông số đã xác nhận:**
-  - Tiêu đề: `QUẦN BAGGY KAKI` (bỏ 3 icon nổi bật)
-  - Size: `S, M, L, XL` — **chiều dài quần: 91 cm**
-  - Màu sắc bán: **`Đen`** và **`Nâu`** (**đã bỏ màu trắng/kem**)
-  - Chi tiết thật: cạp chun co giãn, dây rút kem mặt trước, đường may ly dọc giữa 2 ống trước, **mặt sau trơn không túi**, chất kaki đứng form không nhăn xấu.
-- **Các file đã xuất tại `output/quan-baggy-kaki/`:**
-  - Ghost từng màu: `ghost-den.jpg`, `ghost-nau.jpg`
-  - Product Sheet chuẩn 91 cm: `product-sheet-den.jpg`, `product-sheet-nau.jpg`
-  - 2 option ảnh bìa mới nhất dùng Product Sheet + `mau-nu-ref-01.jpg`:
-    - `01-anh-bia-v2-opt1.png` (studio vòm cam đất + nắng xiên)
-    - `01-anh-bia-v2-opt2.png` (studio phào chỉ Hàn Quốc + gương & cây xanh — mặt sau Nâu sạch 100%)
-  - Các bản thử trước đó (giữ để đối chiếu): `01-anh-bia.png`, `01-anh-bia-opt2.png`, `01-anh-bia-opt3.png`
+- **Gọi AI tạo ảnh hàng loạt:** `scripts/generate-batch.ps1` gọi trực tiếp Gemini Interactions API (`Api-Revision: 2026-05-20`, model `gemini-3-pro-image` hoặc `gemini-nano-banana-2.1`) bằng `GEMINI_API_KEY` trong `.env`.
+- **Dàn layout `2000 × 2000 px` không cần cài thêm app:** `scripts/compose-cover.ps1` (PowerShell + .NET `System.Drawing`).
+- **Tệp nhập liệu đầu vào:** `products.json` (copy từ `products.example.json`) hoặc điền bảng `templates/MAU-NHAP-10-MA.md`.
+
+---
+
+## 3. Trạng thái hiện tại (08/12/2026)
+
+- Đã cài đặt xong toàn bộ **Batch Pipeline v2** (`scripts/generate-batch.ps1`, `scripts/compose-cover.ps1`, `products.example.json`, `templates/MAU-NHAP-10-MA.md`).
+- Đang chờ chủ shop cung cấp:
+  1. `GEMINI_API_KEY` điền vào `.env` (hoặc chạy theo đợt nếu dùng Antigravity).
+  2. Ảnh gốc + bảng thông tin 10 mã sản phẩm để chạy xuất đồng loạt `output/<ma-sp>/01-anh-bia.png`.

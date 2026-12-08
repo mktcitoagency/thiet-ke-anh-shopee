@@ -1,17 +1,22 @@
-# TODO — Việc cần làm tiếp theo khi nhận bàn giao
+# TODO — Chạy đồng loạt 10 mã sản phẩm Shopee (Phương án 1)
 
-## 1. Hoàn thiện bộ ảnh cho mã `quan-baggy-kaki`
-- [ ] Chốt 1 trong 2 option ảnh bìa mới (`output/quan-baggy-kaki/01-anh-bia-v2-opt1.png` hoặc `01-anh-bia-v2-opt2.png`).
-  - *Nếu chọn `opt1`:* xóa nốt vết kẻ túi mờ rất nhẹ ở quần đen góc sau để trơn hoàn toàn.
-- [ ] Đổi tên bản chốt cuối thành `output/quan-baggy-kaki/01-anh-bia-final.png` (hoặc ghi đè `01-anh-bia.png`).
-- [ ] Làm tiếp các ảnh phụ trong bộ Shopee `1:1` (`2000 × 2000 px`):
-  - [ ] `02-bien-the.png` (2 màu `Đen` & `Nâu` rõ từng dáng)
-  - [ ] `03-chi-tiet.png` (cận cảnh cạp chun dây rút kem, đường ly dọc trước, mặt vải kaki, mặt sau trơn không túi)
-  - [ ] `04-bang-size.png` (bảng size `S, M, L, XL` kèm chiều dài `91 cm` và số đo thật từ chủ shop)
+## Bước 1: Chuẩn bị đầu vào (Chủ shop)
+- [ ] Copy `.env.example` thành `.env` và điền `GEMINI_API_KEY` (từ Google AI Studio).
+- [ ] Điền thông tin 10 mã sản phẩm vào `templates/MAU-NHAP-10-MA.md` (hoặc trực tiếp vào `products.json` theo mẫu `products.example.json`).
+- [ ] Chép ảnh gốc từng mã vào `input/<ma-sp>/`.
 
-## 2. Quy trình chạy cho sản phẩm mới tiếp theo
-- [ ] Điền thông tin vào `templates/MAU-YEU-CAU.md` và bỏ ảnh gốc vào `input/<ten-san-pham>.jpg`.
-- [ ] Tạo `ghost` từng màu (`prompts/03-agent-ghost-flatlay.md`).
-- [ ] Tạo `Product Sheet` 3 góc (`prompts/04-product-sheet.md`) và duyệt mặt sau + độ dài trước.
-- [ ] Tạo cảnh nền sáng + 2 dáng pose trước/sau (`prompts/02-agent-model-pose.md`).
-- [ ] Chạy `scripts/compose-cover.ps1` để xuất ảnh bìa `2000 × 2000 px` nét căng.
+## Bước 2: Chạy Batch Pipeline v2
+- [ ] Chạy test thử 1 mã đầu tiên:
+  ```powershell
+  powershell -ExecutionPolicy Bypass -File .\scripts\generate-batch.ps1 -OnlyId "ma-01-..."
+  ```
+- [ ] Kiểm tra kỹ ảnh xuất ra (`output/<ma-sp>/01-anh-bia.png`): đúng nền ref `mau-bia-chuan-dk.jpg`, đúng chi tiết & chiều dài quần, chữ rõ nét.
+- [ ] Chạy toàn bộ 10 mã:
+  ```powershell
+  powershell -ExecutionPolicy Bypass -File .\scripts\generate-batch.ps1
+  ```
+- [ ] *(Mẹo chỉnh nhanh chữ/size/vị trí không tốn API)*: Dùng cờ `-ComposeOnly`.
+
+## Bước 3: Kiểm tra & Đồng bộ GitHub
+- [ ] Duyệt đủ 10 ảnh bìa `2000 × 2000 px`.
+- [ ] Chạy `git add .`, `git commit`, `git push` để đồng bộ lên `mktcitoagency/thiet-ke-anh-shopee`.

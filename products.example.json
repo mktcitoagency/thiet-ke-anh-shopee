@@ -1,0 +1,33 @@
+{
+  "masterRef": "references/mau-bia-chuan-dk.jpg",
+  "products": [
+    {
+      "id": "ma-01-quan-baggy-kaki",
+      "title": "QUẦN BAGGY KAKI",
+      "sizes": ["S", "M", "L", "XL"],
+      "lengthNote": "91 cm full-length wide baggy drape resting lightly over top of sneakers (NOT cropped)",
+      "mainColorEn": "earthy brown",
+      "detailsPrompt": "wide-leg kaki baggy trousers, elastic gathered waistband, visible cream/beige drawstring at center front, crisp vertical front pintuck seam down each leg, matte structured kaki cotton",
+      "backDetailsPrompt": "completely pocketless smooth back, neat gathered elastic waistband, smooth crisp kaki drape with no messy wrinkles",
+      "poseAndAccessories": "wearing a cream baseball cap, thin round eyeglasses, cream buttoned knit cardigan, canvas tote bag on shoulder, one hand lightly in trouser pocket, relaxed natural stride",
+      "useProductSheet": true,
+      "sourceImages": [
+        "input/quan-baggy-kaki-01.jpg"
+      ],
+      "variants": [
+        {
+          "slug": "nau",
+          "name": "Nâu",
+          "colorEn": "earthy brown",
+          "existingGhost": "output/quan-baggy-kaki/ghost-nau.jpg"
+        },
+        {
+          "slug": "den",
+          "name": "Đen",
+          "colorEn": "matte black",
+          "existingGhost": "output/quan-baggy-kaki/ghost-den.jpg"
+        }
+      ]
+    }
+  ]
+}
