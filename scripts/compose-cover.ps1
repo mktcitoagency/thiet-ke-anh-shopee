@@ -245,7 +245,9 @@ for ($i = 0; $i -lt $varCount; $i++) {
 
     $vRaw = New-Object System.Drawing.Bitmap($VariantPaths[$i])
     $vBg = $vRaw.GetPixel(4, 4)
-    $vClean = [MasterCoverCompositor]::RemoveLightBackground($vRaw, $vBg.R, $vBg.G, $vBg.B, 38, $true)
+    $vLeaf = (Split-Path $VariantPaths[$i] -Leaf).ToLowerInvariant()
+    $bgThresh = if ($vLeaf -match "trang|white|kem") { 10 } else { 36 }
+    $vClean = [MasterCoverCompositor]::RemoveLightBackground($vRaw, $vBg.R, $vBg.G, $vBg.B, $bgThresh, $true)
     $vBounds = [MasterCoverCompositor]::GetOpaqueBounds($vClean)
 
     $vScale = [Math]::Min(($cellW - 8) / $vBounds.Width, ($cellH - 16) / $vBounds.Height)
