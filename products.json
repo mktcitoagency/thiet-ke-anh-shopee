@@ -1,0 +1,206 @@
+{
+  "masterRef": "references/mau-bia-chuan-dk.jpg",
+  "products": [
+    {
+      "id": "DK001",
+      "title": "QUẦN TÂY NAM SIDE TAB",
+      "modelGender": "male",
+      "sizes": ["27", "28", "29", "30", "31", "32", "33", "34"],
+      "colorListText": "Màu: Đen · Ghi · Be",
+      "lengthNote": "full-length ankle-grazing tailored trouser fit, clean straight tapered leg over white sneakers",
+      "mainColorEn": "matte black",
+      "detailsPrompt": "men's tailored dress trousers with side-tab waist adjusters (metallic buckles on both sides of the waistband), offset front button closure, single front pleat and crisp center leg crease, clean structured suiting fabric",
+      "backDetailsPrompt": "smooth tailored suiting back with clean welt back pockets, neat straight drape without messy wrinkles",
+      "poseAndAccessories": "tucked-in fitted black crew-neck tee, minimal watch, sunglasses held or worn, relaxed confident standing pose with one hand casually near pocket, white sneakers",
+      "useProductSheet": true,
+      "sourceImages": [
+        "input/DK001/source.webp"
+      ],
+      "variants": [
+        { "slug": "den", "name": "Đen", "colorEn": "matte black" },
+        { "slug": "ghi", "name": "Ghi", "colorEn": "medium slate grey" }
+      ]
+    },
+    {
+      "id": "DK045",
+      "title": "CHÂN VÁY DÀI CHẤM BI",
+      "modelGender": "female",
+      "sizes": ["S", "M", "L", "XL", "XXL"],
+      "colorListText": "Màu: Đen · Nâu · Trắng · Xanh than",
+      "lengthNote": "90 cm to 94 cm ankle-length straight A-line maxi skirt",
+      "mainColorEn": "black with tiny white polka dots",
+      "detailsPrompt": "long straight A-line polka dot maxi skirt with clean flat waistband, fine evenly spaced tiny polka dot pattern, soft structured flowy drape",
+      "backDetailsPrompt": "smooth matching polka dot back panel with clean flat waistband, straight fall without bunching",
+      "poseAndAccessories": "wearing a ruffled black or cream blouse, small brown leather handbag on arm, thin sunglasses, long dark wavy hair, delicate sandals/heels, graceful slight 3/4 standing pose",
+      "useProductSheet": false,
+      "sourceImages": [
+        "input/DK045/source.webp"
+      ],
+      "variants": [
+        { "slug": "trang", "name": "Trắng", "colorEn": "off-white with tiny black polka dots" },
+        { "slug": "den", "name": "Đen", "colorEn": "black with tiny white polka dots" },
+        { "slug": "nau", "name": "Nâu", "colorEn": "chocolate brown with tiny white polka dots" }
+      ]
+    },
+    {
+      "id": "DK012",
+      "title": "QUẦN SHORT NỮ CẠP CAO",
+      "modelGender": "female",
+      "sizes": ["XS", "S", "M", "L", "XL"],
+      "colorListText": "",
+      "lengthNote": "high-waisted mid-thigh wide-leg shorts with cuffed hem",
+      "mainColorEn": "warm cream",
+      "detailsPrompt": "women's high-waisted tailored khaki/denim shorts with belt loops, single silver/metallic front button, zip fly, two side slant pockets, and neatly cuffed/folded wide leg hems",
+      "backDetailsPrompt": "smooth high-waisted back with clean fit and cuffed hem, structured fabric",
+      "poseAndAccessories": "paired with a tucked-in fitted black t-shirt, trendy shoulder bag on forearm, thin eyeglasses, long straight dark hair, casual sneakers, playful confident standing pose",
+      "useProductSheet": false,
+      "sourceImages": [
+        "input/DK012/source.webp"
+      ],
+      "variants": [
+        { "slug": "den", "name": "Đen", "colorEn": "matte black" },
+        { "slug": "trang", "name": "Trắng", "colorEn": "crisp white" }
+      ]
+    },
+    {
+      "id": "DK042",
+      "title": "QUẦN BAGGY NỮ THU ĐÔNG",
+      "modelGender": "female",
+      "sizes": ["S", "M", "L", "XL"],
+      "colorListText": "",
+      "lengthNote": "90 cm full-length relaxed wide baggy leg resting softly on top of white sneakers",
+      "mainColorEn": "deep chocolate brown",
+      "detailsPrompt": "women's autumn-winter thick structured fabric baggy trousers with clean waistband, belt loops, small star charm keychain accent hanging from front belt loop, crisp vertical front center crease seam down each leg, side pockets",
+      "backDetailsPrompt": "clean smooth waistband and structured thick fabric drape with minimal creasing",
+      "poseAndAccessories": "paired with a cozy light-grey turtleneck knit sweater tucked casually at front, thin eyeglasses, trendy cream beret/cap, shoulder bag, white sneakers, natural relaxed step pose",
+      "useProductSheet": true,
+      "sourceImages": [
+        "input/DK042/source.webp"
+      ],
+      "variants": [
+        { "slug": "be", "name": "Be", "colorEn": "warm beige" },
+        { "slug": "nau", "name": "Nâu", "colorEn": "deep chocolate brown" }
+      ]
+    },
+    {
+      "id": "DK020",
+      "title": "QUẦN SUÔNG NỮ CẠP CHUN",
+      "modelGender": "female",
+      "sizes": ["S", "M", "L", "XL"],
+      "colorListText": "",
+      "lengthNote": "full-length wide straight-leg drape touching shoe tops",
+      "mainColorEn": "pastel butter light yellow",
+      "detailsPrompt": "wide-leg loose trousers featuring a ruffled elastic gathered paperbag waistband with matching fabric drawstring tied at center front, side slant pockets, smooth flowy wide straight legs",
+      "backDetailsPrompt": "clean ruffled elastic gathered waistband across the back, smooth wide straight drape",
+      "poseAndAccessories": "paired with a fitted white short-sleeve rib crop tee showing the cute ruffled drawstring waist, straw/canvas tote bag, light cap or hair clip, holding smartphone casually, white sneakers",
+      "useProductSheet": false,
+      "sourceImages": [
+        "input/DK020/source.webp"
+      ],
+      "variants": [
+        { "slug": "den", "name": "Đen", "colorEn": "matte black" },
+        { "slug": "hong", "name": "Hồng", "colorEn": "soft pastel dusty pink" }
+      ]
+    },
+    {
+      "id": "DK008",
+      "title": "QUẦN NỈ 2 DA CẠP CHUN",
+      "modelGender": "female",
+      "sizes": ["S", "M", "L", "XL"],
+      "colorListText": "",
+      "lengthNote": "full-length relaxed jogger/sweatpant drape with gathered elastic ankle cuffs",
+      "mainColorEn": "heather melange grey",
+      "detailsPrompt": "double-knit fleece sweatpants with thick elastic gathered waistband, patterned striped drawstring, small square woven 'allo' patch label on left thigh, subtle curved front seam paneling, elastic gathered ankle cuffs",
+      "backDetailsPrompt": "smooth double-knit sweatpant back with elastic waist and gathered ankle cuffs",
+      "poseAndAccessories": "sporty-chic lookbook styling: fitted white/cream cropped zip hoodie or tee, sporty baseball cap, sunglasses perched on head, crossbody nylon bag, chunky white sneakers, relaxed street pose",
+      "useProductSheet": false,
+      "sourceImages": [
+        "input/DK008/source.webp"
+      ],
+      "variants": [
+        { "slug": "den", "name": "Đen", "colorEn": "matte black" },
+        { "slug": "trang", "name": "Trắng", "colorEn": "clean off-white" }
+      ]
+    },
+    {
+      "id": "DK004",
+      "title": "QUẦN ỐNG RỘNG KẺ SỌC",
+      "modelGender": "female",
+      "sizes": ["S", "M", "L", "XL"],
+      "colorListText": "",
+      "lengthNote": "full-length sweeping wide-leg drape covering ankles over platform sneakers",
+      "mainColorEn": "brown and cream vertical pinstripes",
+      "detailsPrompt": "wide-leg relaxed trousers in crisp fine vertical stripes (alternating dark brown and cream stripes), elastic waistband with thin cream drawstring, side slant pockets, flowy straight wide cut",
+      "backDetailsPrompt": "continuous vertical stripe pattern on smooth pocketless elastic-waist back",
+      "poseAndAccessories": "paired with a fitted black or cream cropped tee, small leather shoulder bag, chic sunglasses, long dark hair, white platform sneakers, casual hand-in-pocket pose",
+      "useProductSheet": false,
+      "sourceImages": [
+        "input/DK004/source.webp"
+      ],
+      "variants": [
+        { "slug": "nau", "name": "Nâu", "colorEn": "brown and cream vertical stripes" },
+        { "slug": "hong", "name": "Hồng", "colorEn": "soft pink and cream vertical stripes" }
+      ]
+    },
+    {
+      "id": "DK027",
+      "title": "QUẦN ỐNG RỘNG VẢI ĐŨI",
+      "modelGender": "female",
+      "sizes": ["S", "M", "L", "XL"],
+      "colorListText": "Màu: Đen · Be nhạt · Nâu",
+      "lengthNote": "long 93 cm to 100 cm sweeping wide-leg drape gracefully skimming flat sandals",
+      "mainColorEn": "warm earthy brown",
+      "detailsPrompt": "extra-wide flowy linen/slub-cotton (vai dui) culotte/palazzo trousers with medium-width elastic gathered waistband, soft natural crinkled linen texture, airy voluminous drape",
+      "backDetailsPrompt": "smooth gathered elastic waistband with airy linen drape, pocketless clean back",
+      "poseAndAccessories": "paired with a chic black or ivory fitted crop top/tank, woven straw shoulder bag, sunglasses, long flowing hair, flat leather sandals, effortless resort-casual pose",
+      "useProductSheet": false,
+      "sourceImages": [
+        "input/DK027/source.webp"
+      ],
+      "variants": [
+        { "slug": "den", "name": "Đen", "colorEn": "matte black linen" },
+        { "slug": "nau", "name": "Nâu", "colorEn": "warm earthy brown linen" }
+      ]
+    },
+    {
+      "id": "DK028",
+      "title": "CHÂN VÁY THÔ KAKI",
+      "modelGender": "female",
+      "sizes": ["S", "M", "L"],
+      "colorListText": "",
+      "lengthNote": "above-knee A-line flared mini skirt/culotte length",
+      "mainColorEn": "matte black",
+      "detailsPrompt": "A-line flared khaki mini skirt (or skort) with elastic gathered waistband, matching fabric drawstring at center front, and two distinctive cargo flap pockets with button closures on both front sides",
+      "backDetailsPrompt": "smooth flared A-line khaki back with gathered elastic waist",
+      "poseAndAccessories": "paired with a fitted white ribbed racerback tank or cropped tee, trendy handbag, cute hair clip / long half-up hair, sneakers, fresh cheerful standing pose",
+      "useProductSheet": false,
+      "sourceImages": [
+        "input/DK028/source.webp"
+      ],
+      "variants": [
+        { "slug": "den", "name": "Đen", "colorEn": "matte black" },
+        { "slug": "xanh-than", "name": "Xanh than", "colorEn": "deep navy blue" }
+      ]
+    },
+    {
+      "id": "DK015",
+      "title": "QUẦN KAKI ỐNG SUÔNG",
+      "modelGender": "female",
+      "sizes": ["S", "M", "L", "XL"],
+      "colorListText": "",
+      "lengthNote": "full-length wide straight-barrel khaki drape resting over sporty sneakers",
+      "mainColorEn": "off-white cream",
+      "detailsPrompt": "women's wide-leg structured khaki trousers with included dark brown leather waist belt threaded through belt loops, curved vertical front seam stitching running down each leg, front side pockets, slight barrel-straight silhouette",
+      "backDetailsPrompt": "clean structured khaki back with waist belt loops and smooth drape",
+      "poseAndAccessories": "paired with a sleek black tube/cropped top (or fitted knit), showing the included dark brown belt clearly at the waist, silver/white sneakers, long straight hair with thin bangs, hoop earrings, confident editorial stance",
+      "useProductSheet": false,
+      "sourceImages": [
+        "input/DK015/source.webp"
+      ],
+      "variants": [
+        { "slug": "den", "name": "Đen", "colorEn": "matte black with dark brown belt" },
+        { "slug": "trang-kem", "name": "Trắng kem", "colorEn": "off-white cream with dark brown belt" }
+      ]
+    }
+  ]
+}

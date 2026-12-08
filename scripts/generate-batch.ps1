@@ -208,18 +208,23 @@ NO human model, NO text labels, NO borders.
     # 3. Model Scene locked to EXACT master background (references/mau-bia-chuan-dk.jpg)
     $sceneOut = Join-Path $prodOutDir "scene-model.png"
     if (!$ComposeOnly -and ($Force -or !(Test-Path $sceneOut))) {
-        Write-Host "  -> Tao canh mau nu giu NGUYEN phông nền tu ảnh ref..."
+        Write-Host "  -> Tao canh mau giu NGUYEN phông nền tu ảnh ref..."
+        $subjectRole = if ($p.modelGender -eq "male") {
+            "a stylish young Vietnamese/East Asian male fashion model"
+        } else {
+            "a stylish young Vietnamese/East Asian female fashion model"
+        }
         $scenePrompt = @"
 Edit Image 1 (the master Shopee template reference) to create a clean studio fashion cover scene for a different garment while KEEPING THE EXACT BACKGROUND UNCHANGED.
 
 CRITICAL BACKGROUND LOCK RULES:
 - Keep the EXACT background environment from Image 1: soft flowing cream chiffon curtain on the left half, and the EXACT sunlit porch with stone steps, wooden window frame, potted pink roses, and green foliage on the right half. DO NOT invent a new room or change the background style.
-- Cleanly remove the circular logo, title text, floating trousers, and brown size pills from the left cream chiffon curtain so the entire left ~48% is clean empty flowing cream chiffon backdrop.
+- Cleanly remove the circular logo, title text, floating garments, and brown size pills from the left cream chiffon curtain so the entire left ~48% is clean empty flowing cream chiffon backdrop.
 
 MODEL & PRODUCT REPLACEMENT (RIGHT ~52%):
-- Replace the female model on the right with a fresh natural full-body pose wearing the EXACT $($p.mainColorEn) garment shown in Image 2.
-- Preserve 100% of the garment's real design, texture, color, and length proportion ($($p.lengthNote)): $($p.detailsPrompt). Back/drape behavior: $($p.backDetailsPrompt).
-- Model styling, pose & accessories: $($p.poseAndAccessories). Natural everyday young Vietnamese/East Asian woman look, full body from head to shoes.
+- Replace the model on the right with $subjectRole in a fresh natural full-body pose wearing the EXACT $($p.mainColorEn) garment shown in Image 2.
+- Preserve 100% of the garment's real design, pattern, texture, color, and length proportion ($($p.lengthNote)): $($p.detailsPrompt). Back/drape behavior: $($p.backDetailsPrompt).
+- Model styling, outfit pairing, pose & accessories: $($p.poseAndAccessories). Full body from head to shoes, natural lighting matching the sunny porch.
 - STRICTLY NO text, NO logos, NO pills, NO floating extra garments on the left.
 "@
         $sceneInputs = @($masterRef) + $modelRefGarments
@@ -230,12 +235,18 @@ MODEL & PRODUCT REPLACEMENT (RIGHT ~52%):
     if (Test-Path $sceneOut) {
         $finalCover = Join-Path $prodOutDir "01-anh-bia.png"
         Write-Host "  -> Dan anh bia 2000x2000: $finalCover"
+        $colorText = if ($p.colorListText) { $p.colorListText } else { "" }
+        $pillW = if ($p.sizes.Count -gt 5) { 92 } else { 132 }
+        $pillGap = if ($p.sizes.Count -gt 5) { 16 } else { 22 }
         & $composeScript `
             -ScenePath $sceneOut `
             -OutPath $finalCover `
             -Title $p.title `
             -Sizes $p.sizes `
-            -VariantPaths $ghostPaths
+            -VariantPaths $ghostPaths `
+            -ColorListText $colorText `
+            -PillW $pillW `
+            -PillGap $pillGap
     } else {
         Write-Warning "Bo qua dan anh cho '$($p.id)' vi chua co scene-model.png"
     }

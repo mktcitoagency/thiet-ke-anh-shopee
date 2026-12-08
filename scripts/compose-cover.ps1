@@ -8,6 +8,7 @@
     [string]$Title = "QUẦN BAGGY KAKI",
     [string[]]$Sizes = @("S", "M", "L", "XL"),
     [string[]]$VariantPaths = @(),
+    [string]$ColorListText = "",
 
     [int]$LeftCx = 485,
     [int]$GhostAreaWidth = 860,
@@ -272,30 +273,56 @@ for ($i = 0; $i -lt $varCount; $i++) {
     $vRaw.Dispose()
 }
 
-# 5. Solid Brown Size Pills with Bold White Text (S M L XL)
-$sizeY = $ghostTop + $GhostAreaHeight + 108
+# 5. Solid Brown Size Pills with Bold White Text (auto-wraps to 2 rows if > 5 sizes)
 $pillFont = New-Object System.Drawing.Font("Segoe UI", $PillFontSize, [System.Drawing.FontStyle]::Bold, [System.Drawing.GraphicsUnit]::Pixel)
 $pillFill = New-Object System.Drawing.SolidBrush($pillBgColor)
 $pillTextBrush = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::White)
 
-$pillWidths = @()
-$totalSizeW = 0
-foreach ($sz in $Sizes) {
-    $w = [Math]::Max($PillW, [int]($g.MeasureString($sz, $pillFont).Width + 46))
-    $pillWidths += $w
-    $totalSizeW += $w
+$rowsOfSizes = @()
+if ($Sizes.Count -gt 5) {
+    $half = [int][Math]::Ceiling($Sizes.Count / 2.0)
+    $rowsOfSizes += ,($Sizes[0..($half - 1)])
+    $rowsOfSizes += ,($Sizes[$half..($Sizes.Count - 1)])
+} else {
+    $rowsOfSizes += ,($Sizes)
 }
-$totalSizeW += [Math]::Max(0, $Sizes.Count - 1) * $PillGap
-$px = $LeftCx - ($totalSizeW / 2)
 
-for ($i = 0; $i -lt $Sizes.Count; $i++) {
-    $sz = $Sizes[$i]
-    $activePillW = $pillWidths[$i]
-    $path = [MasterCoverCompositor]::RoundedRect($px, $sizeY - ($PillH / 2), $activePillW, $PillH, ($PillH / 2))
-    $g.FillPath($pillFill, $path)
-    $path.Dispose()
-    $g.DrawString($sz, $pillFont, $pillTextBrush, $px + ($activePillW / 2), $sizeY + 2, $sfCenter)
-    $px += $activePillW + $PillGap
+$activePillH = if ($rowsOfSizes.Count -gt 1) { [int]($PillH * 0.82) } else { $PillH }
+$rowSpacing = $activePillH + 18
+$sizeStartY = if ($rowsOfSizes.Count -gt 1) { $ghostTop + $GhostAreaHeight + 62 } else { $ghostTop + $GhostAreaHeight + 96 }
+
+for ($r = 0; $r -lt $rowsOfSizes.Count; $r++) {
+    $rowItems = $rowsOfSizes[$r]
+    $rowY = $sizeStartY + $r * $rowSpacing
+
+    $pillWidths = @()
+    $totalSizeW = 0
+    foreach ($sz in $rowItems) {
+        $w = [Math]::Max($PillW, [int]($g.MeasureString($sz, $pillFont).Width + 44))
+        $pillWidths += $w
+        $totalSizeW += $w
+    }
+    $totalSizeW += [Math]::Max(0, $rowItems.Count - 1) * $PillGap
+    $px = $LeftCx - ($totalSizeW / 2)
+
+    for ($i = 0; $i -lt $rowItems.Count; $i++) {
+        $sz = $rowItems[$i]
+        $activePillW = $pillWidths[$i]
+        $path = [MasterCoverCompositor]::RoundedRect($px, $rowY - ($activePillH / 2), $activePillW, $activePillH, ($activePillH / 2))
+        $g.FillPath($pillFill, $path)
+        $path.Dispose()
+        $g.DrawString($sz, $pillFont, $pillTextBrush, $px + ($activePillW / 2), $rowY + 2, $sfCenter)
+        $px += $activePillW + $PillGap
+    }
+}
+
+if (![string]::IsNullOrWhiteSpace($ColorListText)) {
+    $colorY = $sizeStartY + ($rowsOfSizes.Count - 1) * $rowSpacing + ($activePillH / 2) + 42
+    $colorFont = New-Object System.Drawing.Font("Segoe UI", 34, [System.Drawing.FontStyle]::Bold, [System.Drawing.GraphicsUnit]::Pixel)
+    $colorBrush = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(255, 86, 52, 28))
+    $g.DrawString($ColorListText, $colorFont, $colorBrush, $LeftCx, $colorY, $sfCenter)
+    $colorFont.Dispose()
+    $colorBrush.Dispose()
 }
 
 $pillFont.Dispose()
